@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="mb-4">Bienvenue sur le système de gestion des RDV</h1>
+            <p class="lead mb-4">Connectez-vous pour accéder à votre espace patient</p>
+            <a href="{{ path('app_login') }}" class="btn btn-primary btn-lg">Se connecter</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

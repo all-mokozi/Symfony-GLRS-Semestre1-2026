@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Faire une demande de RDV{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3>Nouvelle demande de RDV</h3>
+                    <a href="{{ path('patient_dashboard') }}" class="btn btn-secondary">Retour</a>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3 row">
+                            <label for="type" class="col-sm-3 col-form-label">Type de consultation</label>
+                            <div class="col-sm-9">
+                                <select class="form-select" id="type" name="type" required>
+                                    <option value="">Choisissez un type</option>
+                                    <option value="Consultation">Consultation</option>
+                                    <option value="Urgence">Urgence</option>
+                                    <option value="Suivi">Suivi</option>
+                                    <option value="Contrôle">Contrôle</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label for="specialite" class="col-sm-3 col-form-label">Spécialité</label>
+                            <div class="col-sm-9">
+                                <select class="form-select" id="specialite" name="specialite" required>
+                                    <option value="">Choisissez une spécialité</option>
+                                    <option value="Médecine générale">Médecine générale</option>
+                                    <option value="Cardiologie">Cardiologie</option>
+                                    <option value="Dermatologie">Dermatologie</option>
+                                    <option value="Pédiatrie">Pédiatrie</option>
+                                    <option value="Ophtalmologie">Ophtalmologie</option>
+                                    <option value="Dentaire">Dentaire</option>
+                                    <option value="Psychiatrie">Psychiatrie</option>
+                                    <option value="Orthopédie">Orthopédie</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label class="col-sm-3 col-form-label">demandeID</label>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control" value="{{ demande_id }}" readonly style="background-color: #e9ecef; font-weight: bold;">
+                                <input type="hidden" name="demande_id" value="{{ demande_id }}">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-9 offset-sm-3">
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
